@@ -58,7 +58,7 @@ export function Partners() {
             </Link>
           ))}
         </div>
-        <div className="flex flex-col gap-3.5 pt-1.5">
+        <div id="plans" className="flex scroll-mt-[150px] flex-col gap-3.5 pt-1.5">
           <span className="font-display text-[12px] tracking-[0.18em] text-gold-bright">
             {partnersSection.plansTitle}
           </span>
