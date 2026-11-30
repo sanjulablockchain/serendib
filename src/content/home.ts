@@ -1,6 +1,9 @@
+import clinicVisitImage from "../../public/images/affiliated-clinic.webp";
 import afterHoursImage from "../../public/images/after-hours-pediatrician.webp";
 import heroImage from "../../public/images/hero-family.webp";
+import familyParkImage from "../../public/images/news/member-offer.webp";
 import partnersImage from "../../public/images/partners.webp";
+import homeCareImage from "../../public/images/who-intro-care.webp";
 import { articles } from "@/content/blog";
 import { reportingFormHref } from "@/content/compliance";
 import { site } from "@/content/site";
@@ -8,6 +11,7 @@ import type {
   ComplianceItem,
   Doctor,
   HealthPlan,
+  HeroSlide,
   KeyPoint,
   NewsPost,
   PlanCategory,
@@ -16,17 +20,91 @@ import type {
 
 export const hero = {
   eyebrow: "WELCOME TO SERENDIB HEALTHWAYS HMO / IPA",
-  titleStart: "One IPA. ",
-  titleHighlight: "Every clinic.",
-  titleEnd: " Any doctor.",
-  description:
-    "With most IPAs, your child is tied to one doctor's office. With Serendib, your child can be seen at any of our 25 Kids & Teens clinics, same day, even after hours.",
-  primaryCta: { label: "MAKE THE SWITCH", href: site.contact.transferBookingHref },
-  secondaryCta: { label: "FIND A CLINIC NEAR YOU", href: "#clinics" },
-  image: heroImage,
-  imageAlt: "Mother and two children checking in at a pediatric clinic front desk",
-  imageCaption: "BOARD-CERTIFIED · 10+ YEARS EXPERIENCE",
+  label: "Why choose Serendib",
+  previous: "Previous slide",
+  next: "Next slide",
+  pause: "Pause slideshow",
+  play: "Play slideshow",
+  goTo: "Go to slide",
+  of: "of",
 };
+
+export const heroSlides: HeroSlide[] = [
+  {
+    numeral: "I",
+    titleStart: "One IPA. ",
+    titleHighlight: "Every clinic.",
+    titleEnd: " Any doctor.",
+    keepPhrases: true,
+    description:
+      "Most IPAs tie your child to one doctor's office. With Serendib, your child can be seen at any of our 25 Kids & Teens clinics.",
+    ctas: [
+      { label: "MAKE THE SWITCH", href: site.contact.transferBookingHref },
+      { label: "FIND A CLINIC NEAR YOU", href: "#clinics", variant: "dark" },
+    ],
+    image: heroImage,
+    imageAlt: "Mother and two children checking in at a pediatric clinic front desk",
+    imagePosition: "62% 50%",
+  },
+  {
+    numeral: "II",
+    titleStart: "",
+    titleHighlight: "Seen today.",
+    titleEnd: "",
+    description:
+      "Same-day sick and well visits, after-hours urgent care on weeknights and weekends, and telehealth 24/7.",
+    ctas: [{ label: "FIND A CLINIC", href: "#clinics" }],
+    image: clinicVisitImage,
+    imageAlt: "Pediatrician examining a smiling young girl in a colorful exam room",
+    imagePosition: "55% 50%",
+  },
+  {
+    numeral: "III",
+    titleStart: "",
+    titleHighlight: "All major plans",
+    titleEnd: " accepted.",
+    description: "Medi-Cal, L.A. Care, Health Net, Molina, Blue Shield and Anthem Blue Cross.",
+    ctas: [{ label: "CHECK YOUR PLAN", href: "#plans" }],
+    image: familyParkImage,
+    imageAlt: "Mother laughing with her two young children on a picnic blanket in a park",
+    imagePosition: "55% 50%",
+  },
+  {
+    numeral: "IV",
+    titleStart: "Switch in 3 steps. ",
+    titleHighlight: "We do the paperwork.",
+    titleEnd: "",
+    description:
+      "Your child keeps the same doctors and clinics, even when your health plan changes.",
+    ctas: [{ label: "BEGIN THE SWITCH", href: site.contact.transferBookingHref }],
+    image: homeCareImage,
+    imageAlt: "Nurse with a stethoscope caring for a young girl resting on a couch",
+    imagePosition: "45% 50%",
+  },
+  {
+    numeral: "V",
+    titleStart: "The only IPA with ",
+    titleHighlight: "pediatric urgent care.",
+    titleEnd: "",
+    description: "After-hours care for kids, so you don't have to wait in a crowded ER.",
+    ctas: [{ label: "AFTER-HOURS CARE", href: "#after-hours" }],
+    image: afterHoursImage,
+    imageAlt: "Smiling pediatrician greeting a baby held by their mother during a visit",
+    imagePosition: "40% 50%",
+  },
+  {
+    numeral: "VI",
+    titleStart: "Trusted by ",
+    titleHighlight: "LA families.",
+    titleEnd: "",
+    description:
+      "Featured by L.A. Care Health Plan on KTLA. 25 clinics and 95 doctors, led by Medical Director Dr. Janesri De Silva, MD, FAAP.",
+    ctas: [{ label: "MEET OUR DOCTORS", href: "#doctors" }],
+    image: partnersImage,
+    imageAlt: "Smiling girl making a heart shape with her hands",
+    imagePosition: "40% 50%",
+  },
+];
 
 export const keyPoints: KeyPoint[] = [
   {
