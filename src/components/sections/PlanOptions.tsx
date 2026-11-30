@@ -16,7 +16,10 @@ export function PlanOptions() {
 
   return (
     <section id="plan" className="flex flex-col gap-[30px] pb-[120px]">
-      <SectionHeading eyebrow={plan.eyebrow} title={plan.title} className="max-w-[640px]" />
+      <div className="flex max-w-[640px] flex-col gap-[18px]">
+        <SectionHeading eyebrow={plan.eyebrow} title={plan.title} />
+        <p className="m-0 text-[19px] leading-[1.6] text-pretty text-soft">{plan.description}</p>
+      </div>
 
       <div className="flex flex-col items-start gap-[22px] nav:flex-row nav:gap-7">
         <div

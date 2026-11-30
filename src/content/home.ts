@@ -76,7 +76,9 @@ export const stats: Stat[] = [
 
 export const plan = {
   eyebrow: "WHY SERENDIB HEALTHWAYS",
-  title: "Say goodbye to HMO restrictions.",
+  title: "Not a typical IPA.",
+  description:
+    "Most IPAs are networks of independent doctors, each running their own separate office. Serendib is backed by one pediatric medical group, Kids & Teens, so every clinic, doctor and after-hours service works together for your child.",
   on: "INCLUDED",
   off: "REMOVED",
 };
@@ -397,7 +399,7 @@ export const footerActions = {
 };
 
 export const transferTeaser = {
-  eyebrow: "STUCK WITH YOUR HMO PLAN RESTRICTIONS?",
+  eyebrow: "STUCK WITH AN IPA THAT TIES YOU TO ONE OFFICE?",
   title: "Belong to another HMO IPA?",
   description: "We can help you do an immediate transfer to our own network.",
   steps: [
