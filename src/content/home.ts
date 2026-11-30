@@ -314,18 +314,19 @@ export const complianceItems: ComplianceItem[] = [
     action: "REPORT",
     href: reportingFormHref,
   },
-  {
-    title: "Annual Provider Compliance Training",
-    note: "Required yearly training for all network providers.",
-    action: "COMING SOON",
-    pending: true,
-  },
-  {
-    title: "Compliance Training Attestation",
-    note: "Confirm completion of your annual compliance training.",
-    action: "COMING SOON",
-    pending: true,
-  },
+  // Hidden until these are ready. Restore them when the training goes live.
+  // {
+  //   title: "Annual Provider Compliance Training",
+  //   note: "Required yearly training for all network providers.",
+  //   action: "COMING SOON",
+  //   pending: true,
+  // },
+  // {
+  //   title: "Compliance Training Attestation",
+  //   note: "Confirm completion of your annual compliance training.",
+  //   action: "COMING SOON",
+  //   pending: true,
+  // },
   {
     title: "Compliance Program",
     note: "COMP 01 · Our commitment to ethical, lawful operations.",
