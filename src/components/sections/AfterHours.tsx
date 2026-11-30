@@ -4,7 +4,7 @@ import { afterHours } from "@/content/home";
 
 export function AfterHours() {
   return (
-    <section className="pb-[120px]">
+    <section id="after-hours" className="pb-[120px]">
       <div className="relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] border border-line-bold bg-linear-[120deg] from-panel-from to-panel-to shadow-panel">
         <div className="relative min-h-[340px] overflow-hidden border-r border-line-soft">
           <Image

@@ -1,65 +1,91 @@
 import Image from "next/image";
+import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { Button } from "@/components/ui/Button";
-import { CornerFrame } from "@/components/ui/CornerFrame";
-import { hero } from "@/content/home";
+import { hero, heroSlides } from "@/content/home";
+import { cn } from "@/lib/cn";
+import type { HeroSlide } from "@/types";
+
+/** Text in the active slide rises in, one line after another. */
+const rise = "motion-safe:group-data-[active=true]/slide:animate-rise";
+
+function SlideCopy({ slide, first }: { slide: HeroSlide; first: boolean }) {
+  const Heading = first ? "h1" : "h2";
+  return (
+    <div className="flex flex-col gap-7">
+      <Heading
+        className={cn(
+          "m-0 text-[clamp(30px,5vw,64px)] leading-[1.08] font-medium text-balance text-shadow-heading",
+          rise,
+        )}
+      >
+        {slide.titleStart}
+        <span className={cn("text-highlight", slide.keepPhrases && "whitespace-nowrap")}>
+          {slide.titleHighlight}
+        </span>
+        {slide.keepPhrases ? (
+          <>
+            {" "}
+            <span className="whitespace-nowrap">{slide.titleEnd.trim()}</span>
+          </>
+        ) : (
+          slide.titleEnd
+        )}
+      </Heading>
+      <p
+        className={cn(
+          "m-0 max-w-[560px] text-[19px] leading-[1.55] text-pretty text-soft xs:text-[21px]",
+          rise,
+          "[animation-delay:80ms]",
+        )}
+      >
+        {slide.description}
+      </p>
+      <div className={cn("flex flex-wrap gap-4", rise, "[animation-delay:160ms]")}>
+        {slide.ctas.map((cta) => (
+          <Button
+            key={cta.label}
+            href={cta.href}
+            variant={cta.variant}
+            className="w-full text-center md:w-auto"
+          >
+            {cta.label}
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
   return (
-    <section
-      data-hero
-      className="mx-auto grid max-w-site grid-cols-[repeat(auto-fit,minmax(min(100%,480px),1fr))] items-center gap-16 px-5 pt-16 pb-11 nav:px-7 nav:pt-24 nav:pb-14 wide:pt-[110px] wide:pb-16"
-    >
-      <div className="flex flex-col gap-7">
+    <HeroCarousel
+      label={hero.label}
+      text={hero}
+      numerals={heroSlides.map((slide) => slide.numeral)}
+      eyebrow={
         <div className="flex items-center gap-3.5">
           <span aria-hidden="true" className="h-px w-12 bg-linear-to-r from-gold-clear to-gold" />
           <span className="font-display text-[13px] tracking-[0.22em] text-gold-bright">
             {hero.eyebrow}
           </span>
         </div>
-        <h1
-          data-parallax="0.07"
-          className="m-0 text-[clamp(40px,5.2vw,68px)] leading-[1.06] font-medium text-balance text-shadow-heading"
-        >
-          {hero.titleStart}
-          <span className="whitespace-nowrap text-highlight">{hero.titleHighlight}</span>
-          {hero.titleEnd}
-        </h1>
-        <p
-          data-parallax="0.04"
-          className="m-0 max-w-[560px] text-[21px] leading-[1.55] text-pretty text-soft"
-        >
-          {hero.description}
-        </p>
-        <div className="flex flex-wrap gap-4">
-          <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>
-          <Button href={hero.secondaryCta.href} variant="dark">
-            {hero.secondaryCta.label}
-          </Button>
-        </div>
-      </div>
-
-      <CornerFrame className="bg-linear-to-b from-card-from to-card-to shadow-hero-frame">
-        <div className="relative aspect-[17/14] overflow-hidden border border-line-soft bg-btn-to">
-          <Image
-            src={hero.image}
-            placeholder="blur"
-            alt={hero.imageAlt}
-            fill
-            preload
-            sizes="(min-width: 1320px) 600px, (min-width: 820px) 50vw, 100vw"
-            data-parallax="-0.12"
-            data-pbase="scale(1.2)"
-            className="[transform:scale(1.2)] object-cover contrast-[1.05] saturate-[0.9]"
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-fade-clear from-55% to-fade-strong" />
-          <div className="absolute inset-x-[18px] bottom-4 flex items-center justify-between gap-3 font-display text-[12px] tracking-[0.16em] text-heading">
-            <span>{hero.imageCaption}</span>
-            <span aria-hidden="true" className="text-gold-bright">
-              ✦
-            </span>
-          </div>
-        </div>
-      </CornerFrame>
-    </section>
+      }
+      slides={heroSlides.map((slide, i) => (
+        <SlideCopy key={slide.numeral} slide={slide} first={i === 0} />
+      ))}
+      pictures={heroSlides.map((slide, i) => (
+        <Image
+          key={slide.numeral}
+          src={slide.image}
+          placeholder="blur"
+          alt={slide.imageAlt}
+          fill
+          preload={i === 0}
+          sizes="(min-width: 1080px) 410px, 80vw"
+          style={{ objectPosition: slide.imagePosition }}
+          className="object-cover contrast-[1.04] saturate-[0.92]"
+        />
+      ))}
+    />
   );
 }

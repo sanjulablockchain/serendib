@@ -181,6 +181,9 @@
   --shadow-glow-soft: 0 0 22px var(--color-halo-soft);
   --shadow-glow-dim: 0 0 22px var(--color-halo-dim);
   --shadow-chip-hover: 0 0 16px var(--color-halo-soft);
+  --shadow-hero-medallion:
+    0 0 0 8px var(--color-page), 0 0 0 9px var(--color-gold), 0 0 60px var(--color-halo-mid),
+    0 30px 80px var(--color-shade);
   --shadow-hero-frame: 0 30px 80px var(--color-shade), 0 0 60px var(--color-glow-teal-faint);
   --shadow-panel: 0 30px 80px var(--color-shade-md);
   --shadow-switch: 0 40px 100px var(--color-shade-xl);
@@ -284,6 +287,39 @@
   /* Motion */
   --animate-marquee: marquee 50s linear infinite;
   --animate-pulse-soft: pulse-soft 3s ease-in-out infinite;
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  /* Hero slideshow: one slide lasts as long as these two run */
+  --animate-hero-ring: hero-ring 6s linear forwards;
+  --animate-hero-bar: hero-bar 6s linear forwards;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hero-ring {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes hero-bar {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
 
   @keyframes marquee {
     from {

@@ -35,6 +35,22 @@ export type KeyPoint = {
   text: string;
 };
 
+export type HeroSlide = {
+  /** Roman numeral shown on the medallion button for this slide. */
+  numeral: string;
+  titleStart: string;
+  titleHighlight: string;
+  titleEnd: string;
+  /** Keep the gold phrase and the closing phrase each on one line, so lines break between sentences. */
+  keepPhrases?: boolean;
+  description: string;
+  ctas: { label: string; href: string; variant?: "gold" | "dark" }[];
+  image: StaticImageData;
+  imageAlt: string;
+  /** CSS object-position that keeps faces inside the round crop. */
+  imagePosition: string;
+};
+
 export type Stat = {
   value: string;
   label: string;
