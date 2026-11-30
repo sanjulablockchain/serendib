@@ -23,8 +23,6 @@ export const hero = {
   label: "Why choose Serendib",
   previous: "Previous slide",
   next: "Next slide",
-  pause: "Pause slideshow",
-  play: "Play slideshow",
   goTo: "Go to slide",
   of: "of",
 };

@@ -20,7 +20,7 @@ type HeroCarouselProps = {
   /** One rendered image per slide, shown inside the medallion. */
   pictures: ReactNode[];
   numerals: string[];
-  text: { previous: string; next: string; pause: string; play: string; goTo: string; of: string };
+  text: { previous: string; next: string; goTo: string; of: string };
 };
 
 const SWIPE_DISTANCE = 40;
@@ -57,7 +57,6 @@ export function HeroCarousel({
   const [index, setIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [stopped, setStopped] = useState(false);
   const touchX = useRef<number | null>(null);
 
   const hydrated = useSyncExternalStore(
@@ -76,7 +75,7 @@ export function HeroCarousel({
     () => false,
   );
 
-  const playing = hydrated && !reducedMotion && !hovered && !focused && !tabHidden && !stopped;
+  const playing = hydrated && !reducedMotion && !hovered && !focused && !tabHidden;
   const playState: CSSProperties = { animationPlayState: playing ? "running" : "paused" };
 
   const go = (target: number) => setIndex((target + count) % count);
@@ -157,22 +156,6 @@ export function HeroCarousel({
           >
             <Chevron direction="right" />
           </button>
-          {!reducedMotion && (
-            <button
-              type="button"
-              aria-label={stopped ? text.play : text.pause}
-              onClick={() => setStopped(!stopped)}
-              className={roundButton}
-            >
-              <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
-                {stopped ? (
-                  <path d="M8 5v14l11-7z" />
-                ) : (
-                  <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
-                )}
-              </svg>
-            </button>
-          )}
           <span
             aria-hidden="true"
             className="min-w-16 text-center font-display text-[13px] tracking-[0.18em] text-subtle"
