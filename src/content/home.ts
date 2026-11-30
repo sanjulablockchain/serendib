@@ -4,21 +4,48 @@ import partnersImage from "../../public/images/partners.webp";
 import { articles } from "@/content/blog";
 import { reportingFormHref } from "@/content/compliance";
 import { site } from "@/content/site";
-import type { ComplianceItem, Doctor, HealthPlan, NewsPost, PlanCategory, Stat } from "@/types";
+import type {
+  ComplianceItem,
+  Doctor,
+  HealthPlan,
+  KeyPoint,
+  NewsPost,
+  PlanCategory,
+  Stat,
+} from "@/types";
 
 export const hero = {
   eyebrow: "WELCOME TO SERENDIB HEALTHWAYS HMO / IPA",
-  titleStart: "Your child, ",
-  titleHighlight: "the best care",
-  titleEnd: " they deserve.",
+  titleStart: "One IPA. ",
+  titleHighlight: "Every clinic.",
+  titleEnd: " Any doctor.",
   description:
-    "Affordable, high-quality pediatric coverage for Los Angeles County, with access to 25 community clinics, 95 pediatric doctors, and a referral process reviewed by our own Pediatric Medical Directors.",
+    "With most IPAs, your child is tied to one doctor's office. With Serendib, your child can be seen at any of our 25 Kids & Teens clinics, same day, even after hours.",
   primaryCta: { label: "MAKE THE SWITCH", href: site.contact.transferBookingHref },
-  secondaryCta: { label: "FIND A DOCTOR", href: "#doctors" },
+  secondaryCta: { label: "FIND A CLINIC NEAR YOU", href: "#clinics" },
   image: heroImage,
   imageAlt: "Mother and two children checking in at a pediatric clinic front desk",
   imageCaption: "BOARD-CERTIFIED · 10+ YEARS EXPERIENCE",
 };
+
+export const keyPoints: KeyPoint[] = [
+  {
+    title: "Any doctor, any clinic",
+    text: "Your child's records follow them to every one of our clinics.",
+  },
+  {
+    title: "All major plans accepted",
+    text: "Medi-Cal, L.A. Care, Health Net, Molina, Blue Shield, Anthem Blue Cross.",
+  },
+  {
+    title: "Your doctors stay when your plan changes",
+    text: "Switching insurance shouldn't mean starting over with a new pediatrician.",
+  },
+  {
+    title: "Seen today",
+    text: "Same-day sick and well visits, after-hours urgent care, and telehealth 7 days a week.",
+  },
+];
 
 export const marqueeItems = [
   "OPEN SEVEN DAYS A WEEK",
