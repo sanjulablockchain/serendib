@@ -12,7 +12,7 @@ export const hero = {
   titleHighlight: "the best care",
   titleEnd: " they deserve.",
   description:
-    "Affordable, high-quality pediatric coverage for Los Angeles County, with access to 20+ community clinics, 50+ pediatric doctors, and a referral process reviewed by our own Pediatric Medical Directors.",
+    "Affordable, high-quality pediatric coverage for Los Angeles County, with access to 25 community clinics, 95 pediatric doctors, and a referral process reviewed by our own Pediatric Medical Directors.",
   primaryCta: { label: "MAKE THE SWITCH", href: site.contact.transferBookingHref },
   secondaryCta: { label: "FIND A DOCTOR", href: "#doctors" },
   image: heroImage,
@@ -31,12 +31,12 @@ export const marqueeItems = [
 
 export const stats: Stat[] = [
   {
-    value: "20+",
+    value: "25",
     label: "COMMUNITY CLINICS",
     note: "Visit any of them, records sync instantly",
   },
   {
-    value: "50+",
+    value: "95",
     label: "PEDIATRIC DOCTORS",
     note: "Board certified, 10+ years experience",
   },
@@ -166,7 +166,7 @@ export const afterHours = {
 export const doctorsSection = {
   eyebrow: "OUR DOCTORS",
   title: "Pediatricians from Los Angeles' most reputable hospitals.",
-  viewAll: { label: "VIEW ALL 50+ DOCTORS ▸", href: "/our-doctors" },
+  viewAll: { label: "VIEW ALL 95 DOCTORS ▸", href: "/our-doctors" },
   areasTitle: "FIND A DOCTOR IN YOUR AREA",
   areasNote: "Visit any clinic and your records sync to it immediately.",
 };
@@ -349,7 +349,7 @@ export const switching = {
   steps: [
     { numeral: "I.", text: "Get in touch by phone, text or Messenger." },
     { numeral: "II.", text: "We complete every form on your behalf." },
-    { numeral: "III.", text: "Your child is seen at any of our 20+ clinics." },
+    { numeral: "III.", text: "Your child is seen at any of our 25 clinics." },
   ],
   notice: 'By selecting "Begin the Switch", you let our team handle every form for you.',
   actions: [

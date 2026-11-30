@@ -74,7 +74,7 @@ export const group = {
       logoAlt: "Kids & Teens Medical Group",
       tag: "I · PRIMARY & URGENT CARE",
       title:
-        "20+ connected clinics across California, with over 50 doctors ready to help at a location near you.",
+        "25 connected clinics across California, with 95 doctors ready to help at a location near you.",
       points: [
         "High-quality pediatric primary and urgent care for infants, children, teens and young adults.",
         "Open seven days a week, with same-day appointments for sick and well visits.",

@@ -69,8 +69,7 @@ export const careNetwork = {
       logo: "/images/partners/kids-and-teens.webp",
       logoWidth: 1250,
       logoHeight: 919,
-      description:
-        "20+ connected clinics and 50+ doctors across California, open seven days a week.",
+      description: "25 connected clinics and 95 doctors across California, open seven days a week.",
     },
     {
       name: "Afterhours Pediatric Urgent Care",
