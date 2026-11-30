@@ -60,7 +60,10 @@ export function Doctors() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-[18px] border border-line-mid bg-tray px-[30px] py-7">
+      <div
+        id="clinics"
+        className="flex scroll-mt-[150px] flex-col gap-[18px] border border-line-mid bg-tray px-[30px] py-7"
+      >
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <span className="font-display text-[14px] tracking-[0.16em] text-gold-bright">
             {doctorsSection.areasTitle}

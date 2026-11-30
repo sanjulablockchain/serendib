@@ -4,21 +4,48 @@ import partnersImage from "../../public/images/partners.webp";
 import { articles } from "@/content/blog";
 import { reportingFormHref } from "@/content/compliance";
 import { site } from "@/content/site";
-import type { ComplianceItem, Doctor, HealthPlan, NewsPost, PlanCategory, Stat } from "@/types";
+import type {
+  ComplianceItem,
+  Doctor,
+  HealthPlan,
+  KeyPoint,
+  NewsPost,
+  PlanCategory,
+  Stat,
+} from "@/types";
 
 export const hero = {
   eyebrow: "WELCOME TO SERENDIB HEALTHWAYS HMO / IPA",
-  titleStart: "Your child, ",
-  titleHighlight: "the best care",
-  titleEnd: " they deserve.",
+  titleStart: "One IPA. ",
+  titleHighlight: "Every clinic.",
+  titleEnd: " Any doctor.",
   description:
-    "Affordable, high-quality pediatric coverage for Los Angeles County, with access to 20+ community clinics, 50+ pediatric doctors, and a referral process reviewed by our own Pediatric Medical Directors.",
+    "With most IPAs, your child is tied to one doctor's office. With Serendib, your child can be seen at any of our 25 Kids & Teens clinics, same day, even after hours.",
   primaryCta: { label: "MAKE THE SWITCH", href: site.contact.transferBookingHref },
-  secondaryCta: { label: "FIND A DOCTOR", href: "#doctors" },
+  secondaryCta: { label: "FIND A CLINIC NEAR YOU", href: "#clinics" },
   image: heroImage,
   imageAlt: "Mother and two children checking in at a pediatric clinic front desk",
   imageCaption: "BOARD-CERTIFIED · 10+ YEARS EXPERIENCE",
 };
+
+export const keyPoints: KeyPoint[] = [
+  {
+    title: "Any doctor, any clinic",
+    text: "Your child's records follow them to every one of our clinics.",
+  },
+  {
+    title: "All major plans accepted",
+    text: "Medi-Cal, L.A. Care, Health Net, Molina, Blue Shield, Anthem Blue Cross.",
+  },
+  {
+    title: "Your doctors stay when your plan changes",
+    text: "Switching insurance shouldn't mean starting over with a new pediatrician.",
+  },
+  {
+    title: "Seen today",
+    text: "Same-day sick and well visits, after-hours urgent care, and telehealth 7 days a week.",
+  },
+];
 
 export const marqueeItems = [
   "OPEN SEVEN DAYS A WEEK",
@@ -31,12 +58,12 @@ export const marqueeItems = [
 
 export const stats: Stat[] = [
   {
-    value: "20+",
+    value: "25",
     label: "COMMUNITY CLINICS",
     note: "Visit any of them, records sync instantly",
   },
   {
-    value: "50+",
+    value: "95",
     label: "PEDIATRIC DOCTORS",
     note: "Board certified, 10+ years experience",
   },
@@ -49,7 +76,9 @@ export const stats: Stat[] = [
 
 export const plan = {
   eyebrow: "WHY SERENDIB HEALTHWAYS",
-  title: "Say goodbye to HMO restrictions.",
+  title: "Not a typical IPA.",
+  description:
+    "Most IPAs are networks of independent doctors, each running their own separate office. Serendib is backed by one pediatric medical group, Kids & Teens, so every clinic, doctor and after-hours service works together for your child.",
   on: "INCLUDED",
   off: "REMOVED",
 };
@@ -166,7 +195,7 @@ export const afterHours = {
 export const doctorsSection = {
   eyebrow: "OUR DOCTORS",
   title: "Pediatricians from Los Angeles' most reputable hospitals.",
-  viewAll: { label: "VIEW ALL 50+ DOCTORS ▸", href: "/our-doctors" },
+  viewAll: { label: "VIEW ALL 95 DOCTORS ▸", href: "/our-doctors" },
   areasTitle: "FIND A DOCTOR IN YOUR AREA",
   areasNote: "Visit any clinic and your records sync to it immediately.",
 };
@@ -285,18 +314,19 @@ export const complianceItems: ComplianceItem[] = [
     action: "REPORT",
     href: reportingFormHref,
   },
-  {
-    title: "Annual Provider Compliance Training",
-    note: "Required yearly training for all network providers.",
-    action: "COMING SOON",
-    pending: true,
-  },
-  {
-    title: "Compliance Training Attestation",
-    note: "Confirm completion of your annual compliance training.",
-    action: "COMING SOON",
-    pending: true,
-  },
+  // Hidden until these are ready. Restore them when the training goes live.
+  // {
+  //   title: "Annual Provider Compliance Training",
+  //   note: "Required yearly training for all network providers.",
+  //   action: "COMING SOON",
+  //   pending: true,
+  // },
+  // {
+  //   title: "Compliance Training Attestation",
+  //   note: "Confirm completion of your annual compliance training.",
+  //   action: "COMING SOON",
+  //   pending: true,
+  // },
   {
     title: "Compliance Program",
     note: "COMP 01 · Our commitment to ethical, lawful operations.",
@@ -349,7 +379,7 @@ export const switching = {
   steps: [
     { numeral: "I.", text: "Get in touch by phone, text or Messenger." },
     { numeral: "II.", text: "We complete every form on your behalf." },
-    { numeral: "III.", text: "Your child is seen at any of our 20+ clinics." },
+    { numeral: "III.", text: "Your child is seen at any of our 25 clinics." },
   ],
   notice: 'By selecting "Begin the Switch", you let our team handle every form for you.',
   actions: [
@@ -370,7 +400,7 @@ export const footerActions = {
 };
 
 export const transferTeaser = {
-  eyebrow: "STUCK WITH YOUR HMO PLAN RESTRICTIONS?",
+  eyebrow: "STUCK WITH AN IPA THAT TIES YOU TO ONE OFFICE?",
   title: "Belong to another HMO IPA?",
   description: "We can help you do an immediate transfer to our own network.",
   steps: [

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 type CountUpProps = {
-  /** Display text such as "20+" or "7 / 7". Every whole number in it counts up from zero. */
+  /** Display text such as "25" or "7 / 7". Every whole number in it counts up from zero. */
   value: string;
   className?: string;
   duration?: number;

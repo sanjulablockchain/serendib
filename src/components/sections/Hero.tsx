@@ -21,7 +21,7 @@ export function Hero() {
           className="m-0 text-[clamp(40px,5.2vw,68px)] leading-[1.06] font-medium text-balance text-shadow-heading"
         >
           {hero.titleStart}
-          <span className="text-highlight">{hero.titleHighlight}</span>
+          <span className="whitespace-nowrap text-highlight">{hero.titleHighlight}</span>
           {hero.titleEnd}
         </h1>
         <p

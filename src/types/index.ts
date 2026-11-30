@@ -30,6 +30,11 @@ export type FooterColumn = {
   links: NavItem[];
 };
 
+export type KeyPoint = {
+  title: string;
+  text: string;
+};
+
 export type Stat = {
   value: string;
   label: string;
