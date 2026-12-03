@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import * as blog from "@/content/blog";
 import * as home from "@/content/home";
-import { familyBrands, familyOfCare, whyCompare, whyCompareRows } from "@/content/home";
+import {
+  doctorsSection,
+  familyBrands,
+  familyOfCare,
+  whyCompare,
+  whyCompareRows,
+} from "@/content/home";
 import * as ourDoctors from "@/content/our-doctors";
 import * as ourPartners from "@/content/our-partners";
 import { network } from "@/content/site";
@@ -59,6 +65,18 @@ describe("family of care band", () => {
       expect(brand.logo).toMatch(/^\/images\//);
     }
     expect(familyBrands.find((brand) => brand.name === "LAIPT")?.href).toBeUndefined();
+  });
+});
+
+describe("doctor counts", () => {
+  it("does not promise more doctors than the directory lists", () => {
+    expect(doctorsSection.viewAll.label).not.toContain(String(network.doctors));
+  });
+
+  it("calls the listed people providers, since many are not physicians", () => {
+    expect(ourDoctors.doctorsHero.description).toContain(
+      `${ourDoctors.providers.length} of our providers are listed here`,
+    );
   });
 });
 

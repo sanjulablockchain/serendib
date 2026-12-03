@@ -723,7 +723,7 @@ export const doctorsHero = {
   titleStart: "Board-certified doctors with ",
   titleHighlight: "10+ years",
   titleEnd: " of experience.",
-  description: `Our network has ${network.doctors} doctors ready to care for your child across ${network.clinics} clinics in Southern California, plus telehealth visits. ${providers.length} of our doctors are listed here, and many are on staff at some of the most reputable hospitals in Los Angeles.`,
+  description: `Our network has ${network.doctors} doctors ready to care for your child across ${network.clinics} clinics in Southern California, plus telehealth visits. ${providers.length} of our providers are listed here, and many are on staff at some of the most reputable hospitals in Los Angeles.`,
   primaryCta: { label: "FIND A DOCTOR", href: "#finder" },
   secondaryCta: { label: "GET IN TOUCH", href: "/contact-us" },
   director: {

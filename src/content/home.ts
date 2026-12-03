@@ -195,7 +195,7 @@ export const afterHours = {
 export const doctorsSection = {
   eyebrow: "OUR DOCTORS",
   title: "Pediatricians from Los Angeles' most reputable hospitals.",
-  viewAll: { label: `VIEW ALL ${network.doctors} DOCTORS ▸`, href: "/our-doctors" },
+  viewAll: { label: "FIND A DOCTOR ▸", href: "/our-doctors" },
   areasTitle: "FIND A DOCTOR IN YOUR AREA",
   areasNote: "Visit any clinic and your records sync to it immediately.",
 };
