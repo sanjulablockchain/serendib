@@ -1,7 +1,5 @@
 import Image from "next/image";
-import { linkProps } from "@/lib/links";
-import Link from "next/link";
-import { healthPlans, partnerLogos, partnersSection } from "@/content/home";
+import { healthPlans, partnersSection } from "@/content/home";
 
 const plate =
   "flex items-center border border-gold bg-linear-to-b from-cream to-cream-deep shadow-ring hover:shadow-ring-hover";
@@ -40,24 +38,6 @@ export function Partners() {
         <p className="m-0 text-[19px] leading-[1.6] text-pretty text-soft">
           {partnersSection.description}
         </p>
-        <div className="flex flex-wrap gap-3.5">
-          {partnerLogos.map((logo) => (
-            <Link
-              key={logo.name}
-              href={logo.href}
-              {...linkProps(logo.href)}
-              className={`${plate} h-[76px] justify-center px-[18px] py-2.5`}
-            >
-              <Image
-                src={logo.image}
-                alt={logo.name}
-                width={logo.width}
-                height={logo.height}
-                className="h-[54px] w-auto"
-              />
-            </Link>
-          ))}
-        </div>
         <div id="plans" className="flex scroll-mt-[150px] flex-col gap-3.5 pt-1.5">
           <span className="font-display text-[12px] tracking-[0.18em] text-gold-bright">
             {partnersSection.plansTitle}

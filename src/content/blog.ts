@@ -1,7 +1,7 @@
 import autismImage from "../../public/images/news/autism.webp";
 import memberOfferImage from "../../public/images/news/member-offer.webp";
 import monkeypoxImage from "../../public/images/news/monkeypox.webp";
-import { site } from "@/content/site";
+import { network, site } from "@/content/site";
 import type { BlogArticle } from "@/types";
 
 export const blogIntro = {
@@ -165,7 +165,7 @@ export const articles: BlogArticle[] = [
       { type: "heading", text: "About Serendib Healthways" },
       {
         type: "paragraph",
-        text: "Serendib Healthways is a pediatric HMO and IPA with more than 15 medical offices across California, including 11 locations in Los Angeles County. Our group also includes Kids & Teens Medical Group and Afterhours Pediatric Clinic.",
+        text: `Serendib Healthways is a pediatric HMO and IPA with ${network.clinics} connected clinics across California, including ${network.laLocations} locations in Los Angeles County. Our group also includes Kids & Teens Medical Group and Afterhours Pediatric Clinic.`,
       },
       {
         type: "contact",

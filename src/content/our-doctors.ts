@@ -1,23 +1,5 @@
+import { network } from "@/content/site";
 import type { DoctorArea, Provider } from "@/types";
-
-export const doctorsHero = {
-  breadcrumb: { home: "HOME", current: "OUR DOCTORS" },
-  eyebrow: "OUR DOCTORS",
-  titleStart: "Board-certified doctors with ",
-  titleHighlight: "10+ years",
-  titleEnd: " of experience.",
-  description:
-    "Our network has 61 providers ready to care for your child across 24 clinics in Southern California, plus telehealth visits. Many of our physicians are on staff at some of the most reputable hospitals in Los Angeles.",
-  primaryCta: { label: "FIND A DOCTOR", href: "#finder" },
-  secondaryCta: { label: "GET IN TOUCH", href: "/contact-us" },
-  director: {
-    badge: "MEDICAL DIRECTOR",
-    name: "Janesri De Silva",
-    credentials: "MD, FAAP · BOARD CERTIFIED",
-    image: "/images/doctors/janesri-de-silva.webp",
-    imageAlt: "Dr. Janesri De Silva",
-  },
-};
 
 export const affiliated = {
   eyebrow: "WE ARE AFFILIATED",
@@ -733,3 +715,22 @@ export const providers: Provider[] = [
     image: null,
   },
 ];
+
+/** Declared after `providers` so the intro can count the listed doctors. */
+export const doctorsHero = {
+  breadcrumb: { home: "HOME", current: "OUR DOCTORS" },
+  eyebrow: "OUR DOCTORS",
+  titleStart: "Board-certified doctors with ",
+  titleHighlight: "10+ years",
+  titleEnd: " of experience.",
+  description: `Our network has ${network.doctors} doctors ready to care for your child across ${network.clinics} clinics in Southern California, plus telehealth visits. ${providers.length} of our doctors are listed here, and many are on staff at some of the most reputable hospitals in Los Angeles.`,
+  primaryCta: { label: "FIND A DOCTOR", href: "#finder" },
+  secondaryCta: { label: "GET IN TOUCH", href: "/contact-us" },
+  director: {
+    badge: "MEDICAL DIRECTOR",
+    name: "Janesri De Silva",
+    credentials: "MD, FAAP · BOARD CERTIFIED",
+    image: "/images/doctors/janesri-de-silva.webp",
+    imageAlt: "Dr. Janesri De Silva",
+  },
+};

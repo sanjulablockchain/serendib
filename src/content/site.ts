@@ -1,5 +1,15 @@
 import type { FooterColumn, NavItem, NavLinkItem, SocialLink } from "@/types";
 
+/** Confirmed network figures. Every page reads these so the numbers never drift apart. */
+export const network = {
+  /** Kids & Teens clinics our members can visit. */
+  clinics: 25,
+  /** Doctors across the whole Kids & Teens network. */
+  doctors: 95,
+  /** Locations inside Los Angeles County. */
+  laLocations: 11,
+} as const;
+
 export const site = {
   name: "Serendib Healthways",
   tagline: "Affordable health insurance in Los Angeles is now within reach",

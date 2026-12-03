@@ -6,15 +6,15 @@ import partnersImage from "../../public/images/partners.webp";
 import homeCareImage from "../../public/images/who-intro-care.webp";
 import { articles } from "@/content/blog";
 import { reportingFormHref } from "@/content/compliance";
-import { site } from "@/content/site";
+import { network, site } from "@/content/site";
 import type {
   ComplianceItem,
   Doctor,
+  CompareRow,
+  FamilyBrand,
   HealthPlan,
   HeroSlide,
-  KeyPoint,
   NewsPost,
-  PlanCategory,
   Stat,
 } from "@/types";
 
@@ -34,8 +34,7 @@ export const heroSlides: HeroSlide[] = [
     titleHighlight: "Every clinic.",
     titleEnd: " Any doctor.",
     keepPhrases: true,
-    description:
-      "Most IPAs tie your child to one doctor's office. With Serendib, your child can be seen at any of our 25 Kids & Teens clinics.",
+    description: `Most IPAs tie your child to one doctor's office. With Serendib, your child can be seen at any of our ${network.clinics} Kids & Teens clinics.`,
     ctas: [
       { label: "MAKE THE SWITCH", href: site.contact.transferBookingHref },
       { label: "FIND A CLINIC NEAR YOU", href: "#clinics", variant: "dark" },
@@ -50,7 +49,7 @@ export const heroSlides: HeroSlide[] = [
     titleHighlight: "Seen today.",
     titleEnd: "",
     description:
-      "Same-day sick and well visits, after-hours urgent care on weeknights and weekends, and telehealth 24/7.",
+      "Same-day sick and well visits, after-hours urgent care on weeknights and weekends, and telehealth 7 days a week.",
     ctas: [{ label: "FIND A CLINIC", href: "#clinics" }],
     image: clinicVisitImage,
     imageAlt: "Pediatrician examining a smiling young girl in a colorful exam room",
@@ -81,9 +80,9 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     numeral: "V",
-    titleStart: "The only IPA with ",
-    titleHighlight: "pediatric urgent care.",
-    titleEnd: "",
+    titleStart: "",
+    titleHighlight: "Pediatric urgent care,",
+    titleEnd: " in our own network.",
     description: "After-hours care for kids, so you don't have to wait in a crowded ER.",
     ctas: [{ label: "AFTER-HOURS CARE", href: "#after-hours" }],
     image: afterHoursImage,
@@ -95,31 +94,11 @@ export const heroSlides: HeroSlide[] = [
     titleStart: "Trusted by ",
     titleHighlight: "LA families.",
     titleEnd: "",
-    description:
-      "Featured by L.A. Care Health Plan on KTLA. 25 clinics and 95 doctors, led by Medical Director Dr. Janesri De Silva, MD, FAAP.",
+    description: `Featured by L.A. Care Health Plan on KTLA. ${network.clinics} clinics and ${network.doctors} doctors, led by Medical Director Dr. Janesri De Silva, MD, FAAP.`,
     ctas: [{ label: "MEET OUR DOCTORS", href: "#doctors" }],
     image: partnersImage,
     imageAlt: "Smiling girl making a heart shape with her hands",
     imagePosition: "40% 50%",
-  },
-];
-
-export const keyPoints: KeyPoint[] = [
-  {
-    title: "Any doctor, any clinic",
-    text: "Your child's records follow them to every one of our clinics.",
-  },
-  {
-    title: "All major plans accepted",
-    text: "Medi-Cal, L.A. Care, Health Net, Molina, Blue Shield, Anthem Blue Cross.",
-  },
-  {
-    title: "Your doctors stay when your plan changes",
-    text: "Switching insurance shouldn't mean starting over with a new pediatrician.",
-  },
-  {
-    title: "Seen today",
-    text: "Same-day sick and well visits, after-hours urgent care, and telehealth 7 days a week.",
   },
 ];
 
@@ -134,12 +113,12 @@ export const marqueeItems = [
 
 export const stats: Stat[] = [
   {
-    value: "25",
+    value: String(network.clinics),
     label: "COMMUNITY CLINICS",
     note: "Visit any of them, records sync instantly",
   },
   {
-    value: "95",
+    value: String(network.doctors),
     label: "PEDIATRIC DOCTORS",
     note: "Board certified, 10+ years experience",
   },
@@ -150,116 +129,61 @@ export const stats: Stat[] = [
   },
 ];
 
-export const plan = {
+export const whyCompare = {
   eyebrow: "WHY SERENDIB HEALTHWAYS",
   title: "Not a typical IPA.",
   description:
     "Most IPAs are networks of independent doctors, each running their own separate office. Serendib is backed by one pediatric medical group, Kids & Teens, so every clinic, doctor and after-hours service works together for your child.",
-  on: "INCLUDED",
-  off: "REMOVED",
+  caption: "What your child gets with Serendib Healthways compared with a typical IPA",
+  columns: { feature: "WHAT YOUR CHILD GETS", serendib: "SERENDIB", typical: "TYPICAL IPA" },
+  yes: "Included",
 };
 
-export const planCategories: PlanCategory[] = [
+export const whyCompareRows: CompareRow[] = [
   {
-    numeral: "I",
-    label: "Care",
-    title: "CARE",
-    rows: [
-      {
-        label: "Pediatric Urgent Care",
-        note: "The only IPA offering it, staffed by board-certified pediatricians.",
-        on: true,
-      },
-      {
-        label: "After-Hours Services",
-        note: "Care beyond regular office hours, seven days a week.",
-        on: true,
-      },
-      {
-        label: "Primary Care",
-        note: "Check-ups, vaccinations and screenings for infants, children, teens and young adults.",
-        on: true,
-      },
-      {
-        label: "Emergency-Room Crowds",
-        note: "Fewer patients and disease types in our waiting areas.",
-        on: false,
-      },
-    ],
+    label: `See any doctor at any of our ${network.clinics} clinics`,
+    note: "Visit any location and your child's records sync to it.",
+    typical: "One office",
   },
   {
-    numeral: "II",
-    label: "Access",
-    title: "ACCESS",
-    rows: [
-      {
-        label: "Same-Day Appointments",
-        note: "Sick and well visits, open seven days a week.",
-        on: true,
-      },
-      { label: "Telehealth", note: "Convenient virtual visits, seven days a week.", on: true },
-      {
-        label: "Any Doctor, Any Clinic",
-        note: "Visit any location and records sync immediately.",
-        on: true,
-      },
-      {
-        label: "Appointment Restrictions",
-        note: "No limits on appointments or availability.",
-        on: false,
-      },
-    ],
+    label: "One chart across every clinic",
+    note: "Your child's history goes wherever they are seen.",
+    typical: "Separate records",
   },
   {
-    numeral: "III",
-    label: "Referrals",
-    title: "REFERRALS",
-    rows: [
-      {
-        label: "Streamlined Referral Process",
-        note: "Reviewed by our own Pediatric Medical Directors.",
-        on: true,
-      },
-      {
-        label: "Directors Who Know Your Child",
-        note: "They put your child's healthcare needs first.",
-        on: true,
-      },
-      {
-        label: "Standing & Extended Referrals",
-        note: "Clear, published policies for ongoing specialist care.",
-        on: true,
-      },
-      {
-        label: "Insurance-Company-First Decisions",
-        note: "Your child comes first, not the insurance company.",
-        on: false,
-      },
-    ],
+    label: "Same-day sick and well visits",
+    note: "Open seven days a week, with telehealth visits too.",
+    typical: "Varies",
   },
   {
-    numeral: "IV",
-    label: "Switching",
-    title: "SWITCHING",
-    rows: [
-      { label: "Immediate Transfer", note: "Move straight into our own network.", on: true },
-      { label: "Paperwork Handled", note: "We take care of all of it for you.", on: true },
-      {
-        label: "Transfer Team On Call",
-        note: "Book a call and our Transfer Team guides every step.",
-        on: true,
-      },
-      {
-        label: "Hassle",
-        note: "Switching is easy, efficient and 100% hassle-free.",
-        on: false,
-      },
-    ],
+    label: "Pediatric urgent care after hours",
+    note: "In our own network, with fewer patients than an emergency room.",
+    typical: "The ER",
+  },
+  {
+    label: "Every major plan, Medi-Cal included",
+    noteLink: { label: "See every plan we accept", href: "#plans" },
+    typical: "Varies",
+  },
+  {
+    label: "Your doctors stay when your plan changes",
+    note: "Switching insurance shouldn't mean starting over with a new pediatrician.",
+    typical: "Start over",
+  },
+  {
+    label: "Referrals reviewed by our own Pediatric Medical Directors",
+    note: "Doctors who know your child, with standing and extended referrals.",
+    typical: "Insurance first",
+  },
+  {
+    label: "We do the switch for you",
+    note: "Immediate transfer and every form handled, by phone, text or Messenger in English and Spanish.",
+    typical: "You do the paperwork",
   },
 ];
 
 export const afterHours = {
-  eyebrow: "THE ONLY IPA OF ITS KIND",
+  eyebrow: "PEDIATRIC AFTER-HOURS CARE",
   title: "Pediatric urgent care, even after hours.",
   description:
     "Our after-hours services are staffed by board-certified pediatricians. With fewer patients than an emergency room, your child gets professional, compassionate care without unnecessary exposure to germs.",
@@ -271,7 +195,7 @@ export const afterHours = {
 export const doctorsSection = {
   eyebrow: "OUR DOCTORS",
   title: "Pediatricians from Los Angeles' most reputable hospitals.",
-  viewAll: { label: "VIEW ALL 95 DOCTORS ▸", href: "/our-doctors" },
+  viewAll: { label: `VIEW ALL ${network.doctors} DOCTORS ▸`, href: "/our-doctors" },
   areasTitle: "FIND A DOCTOR IN YOUR AREA",
   areasNote: "Visit any clinic and your records sync to it immediately.",
 };
@@ -337,20 +261,42 @@ export const partnersSection = {
   plansTitle: "HEALTH PLANS WE ACCEPT",
 };
 
-export const partnerLogos = [
+export const familyOfCare = {
+  eyebrow: "ONE FAMILY OF CARE",
+  title: "Everything your child needs, under one group.",
+};
+
+export const familyBrands: FamilyBrand[] = [
   {
     name: "Kids & Teens Medical Group",
+    line: `${network.clinics} pediatric clinics with same-day visits, seven days a week.`,
     href: "https://www.ktdoctor.com/",
-    image: "/images/partners/kids-and-teens.webp",
-    width: 1250,
-    height: 919,
+    logo: "/images/partners/kids-and-teens.webp",
+    logoWidth: 1250,
+    logoHeight: 919,
   },
   {
     name: "Afterhours Pediatric Urgent Care",
+    line: "Pediatric urgent care on weeknights and weekends, so you can skip the ER.",
     href: "https://pediatricafterhour.com/",
-    image: "/images/partners/afterhours-pediatric.webp",
-    width: 625,
-    height: 675,
+    logo: "/images/partners/afterhours-pediatric.webp",
+    logoWidth: 625,
+    logoHeight: 675,
+  },
+  {
+    name: "St. Gianna Medical Group",
+    line: "Family care for parents too, in Santa Monica, Hollywood and La Mirada.",
+    href: "https://sgmdoctor.com/",
+    logo: "/images/partners/st-gianna.webp",
+    logoWidth: 316,
+    logoHeight: 180,
+  },
+  {
+    name: "LAIPT",
+    line: "Los Angeles Intensive Pediatric Therapy: physical, occupational and speech therapy.",
+    logo: "/images/partners/laipt.webp",
+    logoWidth: 180,
+    logoHeight: 180,
   },
 ];
 
@@ -455,7 +401,7 @@ export const switching = {
   steps: [
     { numeral: "I.", text: "Get in touch by phone, text or Messenger." },
     { numeral: "II.", text: "We complete every form on your behalf." },
-    { numeral: "III.", text: "Your child is seen at any of our 25 clinics." },
+    { numeral: "III.", text: `Your child is seen at any of our ${network.clinics} clinics.` },
   ],
   notice: 'By selecting "Begin the Switch", you let our team handle every form for you.',
   actions: [

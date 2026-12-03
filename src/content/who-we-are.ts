@@ -1,5 +1,6 @@
 import careImage from "../../public/images/after-hours-pediatrician.webp";
 import introImage from "../../public/images/who-intro-care.webp";
+import { network } from "@/content/site";
 
 export const whoIntro = {
   breadcrumb: { home: "HOME", current: "WHO WE ARE" },
@@ -50,13 +51,13 @@ export const care = {
   title: "Comprehensive pediatric care.",
   subtitle: "Access to After-Hours Pediatric Urgent Care and Kids & Teens Medical Group",
   paragraphs: [
-    "With 11 locations across Los Angeles County, we offer access to over 15 medical office locations across California. Our IPA has 30+ dedicated pediatric doctors, and we offer same-day well and sick visits at any of our locations.",
+    `With ${network.laLocations} locations across Los Angeles County, we offer access to ${network.clinics} connected clinics across California. Our network has ${network.doctors} pediatric doctors, and we offer same-day well and sick visits at any of our locations.`,
     "Select any doctor and visit any location. Our medical record system is centralized and interlinked across all locations, ensuring seamless care for your child.",
   ],
   stats: [
-    { value: "11", label: "LOCATIONS IN LOS ANGELES COUNTY" },
-    { value: "15+", label: "MEDICAL OFFICES ACROSS CALIFORNIA" },
-    { value: "30+", label: "DEDICATED PEDIATRIC DOCTORS" },
+    { value: String(network.laLocations), label: "LOCATIONS IN LOS ANGELES COUNTY" },
+    { value: String(network.clinics), label: "CLINICS ACROSS CALIFORNIA" },
+    { value: String(network.doctors), label: "PEDIATRIC DOCTORS" },
     { value: "SAME DAY", label: "WELL & SICK VISITS" },
   ],
   image: careImage,
@@ -73,8 +74,7 @@ export const group = {
       logoHeight: 919,
       logoAlt: "Kids & Teens Medical Group",
       tag: "I · PRIMARY & URGENT CARE",
-      title:
-        "25 connected clinics across California, with 95 doctors ready to help at a location near you.",
+      title: `${network.clinics} connected clinics across California, with ${network.doctors} doctors ready to help at a location near you.`,
       points: [
         "High-quality pediatric primary and urgent care for infants, children, teens and young adults.",
         "Open seven days a week, with same-day appointments for sick and well visits.",
@@ -102,9 +102,9 @@ export const group = {
 
 export const whoPartners = {
   eyebrow: "OUR PARTNERS",
-  title: "The only IPA offering pediatric after-hours care.",
+  title: "Pediatric after-hours care, in our own network.",
   paragraphs: [
-    "We are open seven days a week, and we are the only IPA providing pediatric urgent care and after-hours services staffed by board-certified pediatricians.",
+    "We are open seven days a week, with pediatric urgent care and after-hours services in our own network, staffed by board-certified pediatricians.",
     "Convenient telehealth seven days a week, exclusively focused on pediatric care.",
   ],
   cta: { label: "ALL OUR PARTNERS ▸", href: "/our-partners" },

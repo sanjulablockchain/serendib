@@ -1,4 +1,5 @@
 import partnersImage from "../../public/images/partners.webp";
+import { network } from "@/content/site";
 
 export const partnersIntro = {
   breadcrumb: { home: "HOME", current: "OUR PARTNERS" },
@@ -36,7 +37,7 @@ export const benefits = {
       numeral: "III",
       symbol: "✚",
       title: "Urgent Care",
-      text: "The only IPA providing pediatric urgent care staffed by board-certified pediatricians.",
+      text: "Pediatric urgent care in our own network, staffed by board-certified pediatricians.",
     },
     {
       numeral: "IV",
@@ -51,7 +52,7 @@ export const plansAccepted = {
   eyebrow: "OUR PARTNERS",
   title: "The health plans we accept.",
   paragraphs: [
-    "We are open seven days a week, and we are the only IPA providing pediatric urgent care and after-hours services staffed by board-certified pediatricians.",
+    "We are open seven days a week, with pediatric urgent care and after-hours services in our own network, staffed by board-certified pediatricians.",
     "We offer telehealth seven days a week and accept plans from L.A. Care, Molina, Health Net, Medi-Cal and more, exclusively focused on pediatric care.",
   ],
   badge: "ACCEPTED ✦",
@@ -69,7 +70,7 @@ export const careNetwork = {
       logo: "/images/partners/kids-and-teens.webp",
       logoWidth: 1250,
       logoHeight: 919,
-      description: "25 connected clinics and 95 doctors across California, open seven days a week.",
+      description: `${network.clinics} connected clinics and ${network.doctors} doctors across California, open seven days a week.`,
     },
     {
       name: "Afterhours Pediatric Urgent Care",
