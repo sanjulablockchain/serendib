@@ -305,7 +305,7 @@ export const areas = areaEntries.map(([name, id]) => ({ name, href: `/our-doctor
 
 export const partnersSection = {
   eyebrow: "OUR PARTNERS",
-  title: "Backed by the largest pediatric medical group in Los Angeles.",
+  title: `Backed by a pediatric medical group with ${network.clinics} clinics.`,
   description:
     "Our partnership with Kids & Teens Medical Group gives members well-child check-ups, immunizations, and treatment for acute and chronic illness, preventive care to urgent care, all in one network.",
   image: partnersImage,

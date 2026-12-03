@@ -100,7 +100,7 @@ describe("doctor counts", () => {
 describe("site copy", () => {
   const copy = stringsIn([home, whoWeAre, ourPartners, ourDoctors, blog]);
 
-  it.each([/only IPA/i, /IPA of its kind/i, /telehealth 24\/7/i, /30\+/, /24 clinics/, /15\+/])(
+  it.each([/only IPA/i, /IPA of its kind/i, /largest/i, /telehealth 24\/7/i, /30\+/, /24 clinics/, /15\+/])(
     "drops the stale claim %s",
     (pattern) => {
       expect(copy.filter((text) => pattern.test(text))).toEqual([]);

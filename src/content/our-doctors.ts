@@ -3,7 +3,7 @@ import type { DoctorArea, Provider } from "@/types";
 
 export const affiliated = {
   eyebrow: "WE ARE AFFILIATED",
-  title: "Join the largest pediatric medical group in Los Angeles.",
+  title: `Join a pediatric medical group with ${network.clinics} clinics.`,
   lead: "Benefit from Kids & Teens Medical Group",
   description:
     "Our partnership gives members access to a comprehensive range of pediatric services, including well-child check-ups, immunizations, and treatment for acute and chronic illnesses, from preventive care to urgent care and more.",
