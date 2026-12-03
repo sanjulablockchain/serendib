@@ -1,6 +1,7 @@
 import { AfterHours } from "@/components/sections/AfterHours";
 import { Compliance } from "@/components/sections/Compliance";
 import { Doctors } from "@/components/sections/Doctors";
+import { FamilyOfCare } from "@/components/sections/FamilyOfCare";
 import { Hero } from "@/components/sections/Hero";
 import { MakeTheSwitch } from "@/components/sections/MakeTheSwitch";
 import { Marquee } from "@/components/sections/Marquee";
@@ -22,6 +23,7 @@ export default function HomePage() {
         <AfterHours />
         <Doctors />
         <Partners />
+        <FamilyOfCare />
         <Compliance />
         <TransferTeaser />
         <News />
