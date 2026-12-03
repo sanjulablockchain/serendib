@@ -30,11 +30,6 @@ export type FooterColumn = {
   links: NavItem[];
 };
 
-export type KeyPoint = {
-  title: string;
-  text: string;
-};
-
 export type HeroSlide = {
   /** Roman numeral shown on the medallion button for this slide. */
   numeral: string;
@@ -44,6 +39,8 @@ export type HeroSlide = {
   /** Keep the gold phrase and the closing phrase each on one line, so lines break between sentences. */
   keepPhrases?: boolean;
   description: string;
+  /** Optional row of brand logos shown under the description. */
+  logos?: FamilyBrand[];
   ctas: { label: string; href: string; variant?: "gold" | "dark" }[];
   image: StaticImageData;
   imageAlt: string;
@@ -57,17 +54,25 @@ export type Stat = {
   note: string;
 };
 
-export type PlanRow = {
+/** One line of the "Serendib vs a typical IPA" comparison on the home page. */
+export type CompareRow = {
   label: string;
-  note: string;
-  on: boolean;
+  note?: string;
+  /** Optional link shown after the note, for example to the full plan list. */
+  noteLink?: { label: string; href: string };
+  /** What a typical IPA offers instead, kept general and fair. */
+  typical: string;
 };
 
-export type PlanCategory = {
-  numeral: string;
-  label: string;
-  title: string;
-  rows: PlanRow[];
+/** A sister brand shown in the "One family of care" band. */
+export type FamilyBrand = {
+  name: string;
+  line: string;
+  /** Left out until the brand has its real domain. */
+  href?: string;
+  logo: string;
+  logoWidth: number;
+  logoHeight: number;
 };
 
 export type Doctor = {
