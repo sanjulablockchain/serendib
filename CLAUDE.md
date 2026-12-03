@@ -102,6 +102,7 @@ public/
   icons/                   SVG icons and logos
   documents/               Downloadable PDFs (guidelines and procedures, UM flyers)
 scripts/                   Repo tooling (check-dashes.mjs, check-images.mjs)
+docs/superpowers/          Design specs and implementation plans
 src/
   app/                     Routes only: layout, pages, metadata files
     (site)/<page>/page.tsx Inner pages (route group, no URL segment)
