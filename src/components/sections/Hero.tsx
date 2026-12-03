@@ -40,6 +40,31 @@ function SlideCopy({ slide, first }: { slide: HeroSlide; first: boolean }) {
       >
         {slide.description}
       </p>
+      {slide.logos && (
+        <ul
+          className={cn(
+            "m-0 flex list-none flex-wrap gap-2 p-0 xs:gap-3",
+            rise,
+            "[animation-delay:120ms]",
+          )}
+        >
+          {slide.logos.map((brand) => (
+            <li
+              key={brand.name}
+              className="flex h-11 items-center border border-gold bg-linear-to-b from-cream to-cream-deep px-2 py-1 shadow-ring xs:h-14 xs:px-3 xs:py-1.5"
+            >
+              <Image
+                src={brand.logo}
+                alt={brand.name}
+                width={brand.logoWidth}
+                height={brand.logoHeight}
+                sizes="80px"
+                className="h-8 w-auto xs:h-10"
+              />
+            </li>
+          ))}
+        </ul>
+      )}
       <div className={cn("flex flex-wrap gap-4", rise, "[animation-delay:160ms]")}>
         {slide.ctas.map((cta) => (
           <Button

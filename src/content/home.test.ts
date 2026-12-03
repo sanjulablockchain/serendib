@@ -5,6 +5,7 @@ import {
   doctorsSection,
   familyBrands,
   familyOfCare,
+  heroSlides,
   whyCompare,
   whyCompareRows,
 } from "@/content/home";
@@ -65,6 +66,22 @@ describe("family of care band", () => {
       expect(brand.logo).toMatch(/^\/images\//);
     }
     expect(familyBrands.find((brand) => brand.name === "LAIPT")?.href).toBeUndefined();
+  });
+});
+
+describe("family hero slide", () => {
+  const [slide] = heroSlides.slice(-1);
+
+  it("is the seventh slide and shows every family brand logo", () => {
+    expect(heroSlides).toHaveLength(7);
+    expect(slide.numeral).toBe("VII");
+    expect(slide.logos?.map((brand) => brand.name)).toEqual(
+      familyBrands.map((brand) => brand.name),
+    );
+  });
+
+  it("sends visitors to the family band", () => {
+    expect(slide.ctas.map((cta) => cta.href)).toEqual(["#family"]);
   });
 });
 

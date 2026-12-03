@@ -164,3 +164,11 @@ no external images; copy in `src/content`; small Conventional Commits; `npm run 
 
 Exact copy within the rows above, spacing and type scale (match existing sections), whether the
 mobile card view uses `HudRow`, and commit breakdown.
+
+## Addendum: family slide in the hero (owner picked option A, 2026-12-03)
+
+The hero slideshow gains a seventh slide, "One family of care.", with a row of the four family brand
+logos (from `familyBrands`) under the description and a "MEET THE FAMILY" button to `#family`. It reuses
+the existing front desk family photo. Rejected: one slide per brand (ten slides, and no photos for the
+brands). `HeroSlide` gains an optional `logos?: FamilyBrand[]`. On phones the logo plates shrink so all
+four stay on one row.

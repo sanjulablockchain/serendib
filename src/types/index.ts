@@ -39,6 +39,8 @@ export type HeroSlide = {
   /** Keep the gold phrase and the closing phrase each on one line, so lines break between sentences. */
   keepPhrases?: boolean;
   description: string;
+  /** Optional row of brand logos shown under the description. */
+  logos?: FamilyBrand[];
   ctas: { label: string; href: string; variant?: "gold" | "dark" }[];
   image: StaticImageData;
   imageAlt: string;

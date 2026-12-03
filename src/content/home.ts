@@ -27,6 +27,45 @@ export const hero = {
   of: "of",
 };
 
+export const familyOfCare = {
+  eyebrow: "ONE FAMILY OF CARE",
+  title: "Everything your child needs, under one group.",
+};
+
+export const familyBrands: FamilyBrand[] = [
+  {
+    name: "Kids & Teens Medical Group",
+    line: `${network.clinics} pediatric clinics with same-day visits, seven days a week.`,
+    href: "https://www.ktdoctor.com/",
+    logo: "/images/partners/kids-and-teens.webp",
+    logoWidth: 1250,
+    logoHeight: 919,
+  },
+  {
+    name: "Afterhours Pediatric Urgent Care",
+    line: "Pediatric urgent care on weeknights and weekends, so you can skip the ER.",
+    href: "https://pediatricafterhour.com/",
+    logo: "/images/partners/afterhours-pediatric.webp",
+    logoWidth: 625,
+    logoHeight: 675,
+  },
+  {
+    name: "St. Gianna Medical Group",
+    line: "Family care for parents too, in Santa Monica, Hollywood and La Mirada.",
+    href: "https://sgmdoctor.com/",
+    logo: "/images/partners/st-gianna.webp",
+    logoWidth: 316,
+    logoHeight: 180,
+  },
+  {
+    name: "LAIPT",
+    line: "Los Angeles Intensive Pediatric Therapy: physical, occupational and speech therapy.",
+    logo: "/images/partners/laipt.webp",
+    logoWidth: 180,
+    logoHeight: 180,
+  },
+];
+
 export const heroSlides: HeroSlide[] = [
   {
     numeral: "I",
@@ -99,6 +138,19 @@ export const heroSlides: HeroSlide[] = [
     image: partnersImage,
     imageAlt: "Smiling girl making a heart shape with her hands",
     imagePosition: "40% 50%",
+  },
+  {
+    numeral: "VII",
+    titleStart: "One family ",
+    titleHighlight: "of care.",
+    titleEnd: "",
+    description:
+      "Kids & Teens, Afterhours, St. Gianna and LAIPT, all working together for your child.",
+    logos: familyBrands,
+    ctas: [{ label: "MEET THE FAMILY", href: "#family" }],
+    image: heroImage,
+    imageAlt: "Mother and two children checking in at a pediatric clinic front desk",
+    imagePosition: "70% 50%",
   },
 ];
 
@@ -260,45 +312,6 @@ export const partnersSection = {
   imageAlt: "Patient showing a heart with her hands",
   plansTitle: "HEALTH PLANS WE ACCEPT",
 };
-
-export const familyOfCare = {
-  eyebrow: "ONE FAMILY OF CARE",
-  title: "Everything your child needs, under one group.",
-};
-
-export const familyBrands: FamilyBrand[] = [
-  {
-    name: "Kids & Teens Medical Group",
-    line: `${network.clinics} pediatric clinics with same-day visits, seven days a week.`,
-    href: "https://www.ktdoctor.com/",
-    logo: "/images/partners/kids-and-teens.webp",
-    logoWidth: 1250,
-    logoHeight: 919,
-  },
-  {
-    name: "Afterhours Pediatric Urgent Care",
-    line: "Pediatric urgent care on weeknights and weekends, so you can skip the ER.",
-    href: "https://pediatricafterhour.com/",
-    logo: "/images/partners/afterhours-pediatric.webp",
-    logoWidth: 625,
-    logoHeight: 675,
-  },
-  {
-    name: "St. Gianna Medical Group",
-    line: "Family care for parents too, in Santa Monica, Hollywood and La Mirada.",
-    href: "https://sgmdoctor.com/",
-    logo: "/images/partners/st-gianna.webp",
-    logoWidth: 316,
-    logoHeight: 180,
-  },
-  {
-    name: "LAIPT",
-    line: "Los Angeles Intensive Pediatric Therapy: physical, occupational and speech therapy.",
-    logo: "/images/partners/laipt.webp",
-    logoWidth: 180,
-    logoHeight: 180,
-  },
-];
 
 export const healthPlans: HealthPlan[] = [
   {
