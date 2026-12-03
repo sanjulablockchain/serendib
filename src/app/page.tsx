@@ -7,6 +7,7 @@ import { Marquee } from "@/components/sections/Marquee";
 import { News } from "@/components/sections/News";
 import { Partners } from "@/components/sections/Partners";
 import { TransferTeaser } from "@/components/sections/TransferTeaser";
+import { WhyCompare } from "@/components/sections/WhyCompare";
 import { Stats } from "@/components/sections/Stats";
 import { Container } from "@/components/ui/Container";
 
@@ -16,6 +17,7 @@ export default function HomePage() {
       <Hero />
       <Marquee />
       <Container>
+        <WhyCompare />
         <Stats />
         <AfterHours />
         <Doctors />
