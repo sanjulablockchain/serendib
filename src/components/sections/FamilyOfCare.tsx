@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { familyBrands, familyOfCare } from "@/content/home";
+import { cn } from "@/lib/cn";
 import { linkProps } from "@/lib/links";
 import type { FamilyBrand } from "@/types";
 
@@ -14,7 +15,7 @@ function BrandBody({ brand }: { brand: FamilyBrand }) {
       <div className="flex h-[88px] w-full items-center justify-center border border-gold bg-linear-to-b from-cream to-cream-deep px-4 py-2.5 shadow-ring">
         <Image
           src={brand.logo}
-          alt={`${brand.name} logo`}
+          alt=""
           width={brand.logoWidth}
           height={brand.logoHeight}
           sizes="140px"
@@ -41,7 +42,10 @@ export function FamilyOfCare() {
               <Link
                 href={brand.href}
                 {...linkProps(brand.href)}
-                className={`${tile} transition-all duration-200 hover:border-gold-bright hover:shadow-ring-hover`}
+                className={cn(
+                  tile,
+                  "transition-all duration-200 hover:border-gold-bright hover:shadow-ring-hover",
+                )}
               >
                 <BrandBody brand={brand} />
               </Link>

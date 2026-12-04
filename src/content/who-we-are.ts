@@ -66,7 +66,7 @@ export const care = {
 
 export const group = {
   eyebrow: "OUR GROUP",
-  title: "Two practices, one network of care.",
+  title: "Four practices, one network of care.",
   practices: [
     {
       logo: "/images/partners/kids-and-teens.webp",
@@ -96,6 +96,34 @@ export const group = {
         "Fewer patients than an emergency room, so less exposure to unnecessary germs.",
       ],
       cta: { label: "VISIT PEDIATRICAFTERHOUR.COM ▸", href: "https://pediatricafterhour.com/" },
+    },
+    {
+      logo: "/images/partners/st-gianna.webp",
+      logoWidth: 316,
+      logoHeight: 180,
+      logoAlt: "St. Gianna Medical Group",
+      tag: "III · FAMILY CARE FOR PARENTS TOO",
+      title: "Family medicine for the whole household, so parents are cared for by the same group.",
+      points: [
+        "Care for newborns through seniors, from sick visits to chronic conditions.",
+        "Clinics in Santa Monica, Hollywood and La Mirada, with same-day appointments.",
+        "Telehealth visits, and staff who speak English and Spanish.",
+      ],
+      cta: { label: "VISIT SGMDOCTOR.COM ▸", href: "https://sgmdoctor.com/" },
+    },
+    {
+      logo: "/images/partners/laipt.webp",
+      logoWidth: 180,
+      logoHeight: 180,
+      logoAlt: "LAIPT",
+      tag: "IV · THERAPY FOR GROWING KIDS",
+      title:
+        "Los Angeles Intensive Pediatric Therapy: speech and occupational therapy in West LA and online.",
+      points: [
+        "Speech, language and occupational therapy for infants through age 10.",
+        "A center-based toddler program led by speech, physical and occupational therapists.",
+        "Teletherapy for families anywhere in California.",
+      ],
     },
   ],
 };

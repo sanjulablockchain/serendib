@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { whyCompare, whyCompareRows } from "@/content/home";
+import { cn } from "@/lib/cn";
 import type { CompareRow } from "@/types";
 
 const label = "font-display text-[12px] tracking-[0.16em]";
@@ -45,7 +46,7 @@ export function WhyCompare() {
       {/* Phones and tablets: one card per row so nothing is squeezed or scrolls sideways. */}
       <ul data-stagger className="m-0 flex list-none flex-col gap-3 p-0 nav:hidden">
         {whyCompareRows.map((row) => (
-          <li key={row.label} className={`${rowFrame} flex flex-col gap-3 px-5 py-4`}>
+          <li key={row.label} className={cn(rowFrame, "flex flex-col gap-3 px-5 py-4")}>
             <div className="flex flex-col gap-1">
               <span className="font-display text-[15px] leading-snug tracking-[0.06em] text-heading">
                 {row.label}
@@ -54,13 +55,13 @@ export function WhyCompare() {
             </div>
             <dl className="m-0 grid grid-cols-2 gap-3 border-t border-line-mid pt-3">
               <div className="flex flex-col gap-1">
-                <dt className={`${label} text-gold-bright`}>{whyCompare.columns.serendib}</dt>
+                <dt className={cn(label, "text-gold-bright")}>{whyCompare.columns.serendib}</dt>
                 <dd className="m-0">
                   <Check />
                 </dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className={`${label} text-subtle`}>{whyCompare.columns.typical}</dt>
+                <dt className={cn(label, "text-subtle")}>{whyCompare.columns.typical}</dt>
                 <dd className="m-0 text-[17px] leading-tight text-subtle">{row.typical}</dd>
               </div>
             </dl>
@@ -73,16 +74,16 @@ export function WhyCompare() {
         <caption className="sr-only">{whyCompare.caption}</caption>
         <thead>
           <tr>
-            <th scope="col" className={`${label} pb-1 pl-5 text-left font-normal text-subtle`}>
+            <th scope="col" className={cn(label, "pb-1 pl-5 text-left font-normal text-subtle")}>
               {whyCompare.columns.feature}
             </th>
             <th
               scope="col"
-              className={`${label} w-40 pb-1 text-center font-normal text-gold-bright`}
+              className={cn(label, "w-40 pb-1 text-center font-normal text-gold-bright")}
             >
               {whyCompare.columns.serendib}
             </th>
-            <th scope="col" className={`${label} w-48 pb-1 text-center font-normal text-subtle`}>
+            <th scope="col" className={cn(label, "w-48 pb-1 text-center font-normal text-subtle")}>
               {whyCompare.columns.typical}
             </th>
           </tr>

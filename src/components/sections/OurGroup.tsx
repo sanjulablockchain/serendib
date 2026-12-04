@@ -47,9 +47,11 @@ export function OurGroup() {
                   </li>
                 ))}
               </ul>
-              <Button href={practice.cta.href} variant="dark" size="md" className="self-start">
-                {practice.cta.label}
-              </Button>
+              {"cta" in practice && practice.cta && (
+                <Button href={practice.cta.href} variant="dark" size="md" className="self-start">
+                  {practice.cta.label}
+                </Button>
+              )}
             </div>
           </div>
         ))}

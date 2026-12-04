@@ -165,7 +165,7 @@ export const articles: BlogArticle[] = [
       { type: "heading", text: "About Serendib Healthways" },
       {
         type: "paragraph",
-        text: `Serendib Healthways is a pediatric HMO and IPA with ${network.clinics} connected clinics across California, including ${network.laLocations} locations in Los Angeles County. Our group also includes Kids & Teens Medical Group and Afterhours Pediatric Clinic.`,
+        text: `Serendib Healthways is a pediatric HMO and IPA with ${network.clinics} connected clinics across California, including ${network.laLocations} locations in Los Angeles County. Our group also includes Kids & Teens Medical Group, Afterhours Pediatric Clinic, St. Gianna Medical Group and Los Angeles Intensive Pediatric Therapy (LAIPT).`,
       },
       {
         type: "contact",

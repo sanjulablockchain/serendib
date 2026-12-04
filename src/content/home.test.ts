@@ -11,7 +11,7 @@ import {
 } from "@/content/home";
 import * as ourDoctors from "@/content/our-doctors";
 import * as ourPartners from "@/content/our-partners";
-import { network } from "@/content/site";
+import { footerColumns, network, site } from "@/content/site";
 import * as whoWeAre from "@/content/who-we-are";
 
 const DASH_CODES = [0x2012, 0x2013, 0x2014, 0x2015, 0x2212];
@@ -97,15 +97,50 @@ describe("doctor counts", () => {
   });
 });
 
-describe("site copy", () => {
-  const copy = stringsIn([home, whoWeAre, ourPartners, ourDoctors, blog]);
+describe("family of care across the site", () => {
+  const brandNames = familyBrands.map((brand) => brand.name);
 
-  it.each([/only IPA/i, /IPA of its kind/i, /largest/i, /telehealth 24\/7/i, /30\+/, /24 clinics/, /15\+/])(
-    "drops the stale claim %s",
-    (pattern) => {
-      expect(copy.filter((text) => pattern.test(text))).toEqual([]);
-    },
-  );
+  it("shows every family brand in the Who We Are group", () => {
+    expect(whoWeAre.group.practices.map((practice) => practice.logoAlt)).toEqual(brandNames);
+    expect(whoWeAre.group.title).not.toMatch(/\btwo\b/i);
+  });
+
+  it("links every family brand that has a site from the footer", () => {
+    const groupColumn = footerColumns.find((column) => column.title === "OUR GROUP");
+    const linked = familyBrands.filter((brand) => brand.href).map((brand) => brand.href);
+    expect(groupColumn?.links.map((link) => link.href)).toEqual(linked);
+  });
+
+  it("names every family brand in the blog's about paragraph", () => {
+    const about = stringsIn(blog).find((text) => text.includes("Our group also includes"));
+    for (const name of ["Kids & Teens", "Afterhours", "St. Gianna", "LAIPT"]) {
+      expect(about).toContain(name);
+    }
+  });
+
+  it("describes LAIPT the way LAIPT does: speech and occupational therapy", () => {
+    const laipt = familyBrands.find((brand) => brand.name === "LAIPT");
+    expect(laipt?.line).toMatch(/speech and occupational therapy/i);
+  });
+});
+
+describe("site copy", () => {
+  const copy = stringsIn([home, whoWeAre, ourPartners, ourDoctors, blog, site]);
+
+  it.each([
+    /only IPA/i,
+    /\bthe only\b/i,
+    /IPA of its kind/i,
+    /largest/i,
+    /telehealth 24\/7/i,
+    /24\/7 telehealth/i,
+    /30\+/,
+    /24 clinics/,
+    /61 providers/,
+    /15\+/,
+  ])("drops the stale claim %s", (pattern) => {
+    expect(copy.filter((text) => pattern.test(text))).toEqual([]);
+  });
 
   it("uses no dash punctuation in the new sections", () => {
     const text = stringsIn([whyCompare, whyCompareRows, familyOfCare, familyBrands]);
