@@ -59,7 +59,7 @@ export const familyBrands: FamilyBrand[] = [
   },
   {
     name: "LAIPT",
-    line: "Los Angeles Intensive Pediatric Therapy: physical, occupational and speech therapy.",
+    line: "Los Angeles Intensive Pediatric Therapy: speech and occupational therapy in West LA and online.",
     logo: "/images/partners/laipt.webp",
     logoWidth: 180,
     logoHeight: 180,

@@ -92,6 +92,7 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { label: "Kids & Teens Medical Group", href: "https://www.ktdoctor.com/" },
       { label: "Afterhours Pediatric Clinic", href: "https://pediatricafterhour.com/" },
+      { label: "St. Gianna Medical Group", href: "https://sgmdoctor.com/" },
     ],
   },
   {
